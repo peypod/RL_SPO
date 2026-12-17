@@ -252,9 +252,11 @@ def legend_below(fig, axes):
 
 
 CAPTIONS = {}
+SUFFIX = ""               # appended to figure names; set per environment in main()
 
 
 def save(fig, name, caption):
+    name += SUFFIX
     for ext in ("png", "pdf"):
         try:
             fig.savefig(os.path.join(OUT, f"{name}.{ext}"), dpi=300, bbox_inches="tight")
@@ -593,6 +595,17 @@ def main():
         plot_max_ratio_deviation(fig_groups, eps, args.smooth)
     plot_eps_sweep(fig_results.assign(algo=fig_results["algo"].str.lower()))
     results_overview(fig_results)
+
+    # One separate figure per environment
+    global SUFFIX
+    for env in sorted({key[0] for key in fig_groups}):
+        env_groups = {key: folders for key, folders in fig_groups.items() if key[0] == env}
+        SUFFIX = "_" + env
+        for eps in sorted({key[1] for key in env_groups}):
+            plot_learning_curves(env_groups, eps, args.smooth, args.band)
+            plot_ratio_deviation(env_groups, eps, args.smooth)
+            plot_max_ratio_deviation(env_groups, eps, args.smooth)
+    SUFFIX = ""
 
     with open(os.path.join(OUT, "captions.md"), "w", encoding="utf-8") as f:
         for name, caption in CAPTIONS.items():

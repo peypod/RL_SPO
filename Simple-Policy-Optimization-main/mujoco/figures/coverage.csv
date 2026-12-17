@@ -15,7 +15,9 @@ InvertedDoublePendulum-v4,0.1,ppo,5,1 2 3 4 5
 InvertedDoublePendulum-v4,0.1,spo,5,1 2 3 4 5
 InvertedDoublePendulum-v4,0.2,ppo,5,1 2 3 4 5
 InvertedDoublePendulum-v4,0.2,spo,5,1 2 3 4 5
-PointMaze_UMaze-v3,0.2,ppo,5,1 2 3 4 5
-PointMaze_UMaze-v3,0.2,spo,5,1 2 3 4 5
+PointMaze_UMazeDense-v3,0.05,ppo,5,1 2 3 4 5
+PointMaze_UMazeDense-v3,0.05,spo,5,1 2 3 4 5
 PointMaze_UMazeDense-v3,0.1,ppo,5,1 2 3 4 5
 PointMaze_UMazeDense-v3,0.1,spo,5,1 2 3 4 5
+PointMaze_UMazeDense-v3,0.2,ppo,5,1 2 3 4 5
+PointMaze_UMazeDense-v3,0.2,spo,5,1 2 3 4 5
